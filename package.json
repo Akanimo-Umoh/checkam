@@ -2,7 +2,7 @@
   "name": "checkam-product",
   "version": "0.0.1",
   "type": "module",
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.23.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
