@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/prototype",
-        destination: "/prototypev3.html",
+        destination: "/prototypev4.html",
       },
       {
         source: "/admin",
