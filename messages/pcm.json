@@ -6,6 +6,22 @@
     "pidgin": "Pidgin",
     "disclaimer": "CheckAm dey help you check product information. E no fit replace di advice of pharmacist or doctor."
   },
+  "check": {
+    "title": "Type di NAFDAC number",
+    "intro": "You go see am for di pack, mostly near di name of di company wey make am. E dey look like 04-1234 or A4-1234.",
+    "numberLabel": "NAFDAC Reg. No.",
+    "numberPlaceholder": "e.g. A4-3489",
+    "nameLabel": "Product name",
+    "namePlaceholder": "e.g. Amatem Forte",
+    "nameHint": "Di name wey dey di pack. You no need write tablets or syrup.",
+    "submit": "Check am",
+    "checking": "We dey check…",
+    "errors": {
+      "missing_number": "Type di NAFDAC number wey dey di pack.",
+      "missing_name": "Type di product name wey dey di pack.",
+      "name_too_vague": "Write di product name, no be only di form. Like \"Amatem Forte\", no be \"tablets\"."
+    }
+  },
   "result": {
     "matched": {
       "label": "Matched",
@@ -16,7 +32,9 @@
       "label": "Unmatched",
       "title": "We no see record wey match",
       "body": "We no fit find registration record wey match dis product. Dis one no mean say di product get problem. Abeg show am to pharmacist, or contact NAFDAC make dem guide you.",
-      "borrowed": "Dis NAFDAC number na for anoda product: {name}."
+      "borrowed": "Dis NAFDAC number na for anoda product: {name}.",
+      "notFound": "We no fit find NAFDAC number {number} for NAFDAC record.",
+      "noLongerListed": "Dis product bin dey NAFDAC list before, but e no dey dere again. Di last time we see am na {date}."
     },
     "unverified": {
       "label": "Unverified",
@@ -27,6 +45,32 @@
       "label": "Official alert",
       "title": "NAFDAC don give alert",
       "body": "We see say official alert or recall dey for dis product or im batch. Abeg no take dis notice play. Read di alert well and do wetin NAFDAC talk. If you don already use di product, or you need help, abeg talk to pharmacist or doctor."
-    }
+    },
+    "youChecked": "Wetin you check",
+    "recordHeading": "Wetin NAFDAC record talk",
+    "fields": {
+      "number": "NAFDAC No.",
+      "maker": "Company wey make am",
+      "form": "Form and strength",
+      "registration": "Registration"
+    },
+    "registration": {
+      "active": "E dey registered, e go last till {date}",
+      "renewal": "Dem dey renew am",
+      "renewalNote": "Di certificate date ({date}) don pass. NAFDAC write say dem dey renew dis product, and dat one normal while renewal dey go on. Check di expiry date wey dey di pack itself.",
+      "expired": "Di registration don expire since {date}",
+      "expiredNote": "NAFDAC record show say dis registration don expire, and dem no list any renewal. Abeg ask pharmacist before you buy.",
+      "unknown": "NAFDAC record no get expiry date"
+    },
+    "shared": {
+      "row": "{count, plural, one {# oda product dey use} other {# oda products dey use}} dis number",
+      "open": "See dem",
+      "title": "Oda products wey dey use {number}",
+      "guestBody": "Some NAFDAC numbers dey cover more than one product, like different form or strength. Sign in make you see di full list.",
+      "guestButton": "Sign in make you see di list",
+      "close": "Close"
+    },
+    "source": "Source: NAFDAC Greenbook · we update am {date}",
+    "sourceNoDate": "Source: NAFDAC Greenbook"
   }
 }
