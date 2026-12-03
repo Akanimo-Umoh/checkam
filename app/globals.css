@@ -51,25 +51,25 @@
   --text-overline--line-height: 0.875rem; /* 14 */
   --text-overline--letter-spacing: 0.0375rem; /* +0.6px */
   --text-overline--font-weight: 600;
-
-  /* Result colours: only ever used for the four results */
-  --color-matched: #0e6b47;
-  --color-matched-soft: #e1f2e9;
-  --color-unmatched: #9a4a06;
-  --color-unmatched-soft: #fcebd9;
-  --color-unverified: #4a5560;
-  --color-unverified-soft: #e8ecef;
-  --color-alert: #b42318;
-  --color-alert-soft: #fde4e1;
-
-  /* Extra brand neutrals */
-  --color-ink-2: #2b3530;
-  --color-brand: #2f54eb; /* the one scarce accent: links, focus */
 }
 
 @theme inline {
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);
+
+  /* Result colours: only ever used for the four results. Values live in :root / .dark */
+  --color-matched: var(--matched);
+  --color-matched-soft: var(--matched-soft);
+  --color-unmatched: var(--unmatched);
+  --color-unmatched-soft: var(--unmatched-soft);
+  --color-unverified: var(--unverified);
+  --color-unverified-soft: var(--unverified-soft);
+  --color-alert: var(--alert);
+  --color-alert-soft: var(--alert-soft);
+
+  /* Extra brand colours */
+  --color-ink-2: var(--ink-2);
+  --color-brand: var(--brand); /* the one scarce accent: links, focus */
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -151,6 +151,61 @@
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #2b3530;
   --sidebar-ring: #2f54eb;
+
+  --matched: #0e6b47;
+  --matched-soft: #e1f2e9;
+  --unmatched: #9a4a06;
+  --unmatched-soft: #fcebd9;
+  --unverified: #4a5560;
+  --unverified-soft: #e8ecef;
+  --alert: #b42318;
+  --alert-soft: #fde4e1;
+
+  --ink-2: #2b3530;
+  --brand: #2f54eb;
+}
+
+/* Dark mode: the same names, dark values (from the design canvas, "Dark mode" page).
+   Nothing switches it on yet: next-themes adds the .dark class in the finishing phase. */
+.dark {
+  --background: #0e1411;
+  --foreground: #ecefea;
+  --card: #161e1a;
+  --card-foreground: #ecefea;
+  --popover: #161e1a;
+  --popover-foreground: #ecefea;
+
+  --primary: #ecefea; /* primary buttons flip to light */
+  --primary-foreground: #101814;
+  --secondary: #1e2722;
+  --secondary-foreground: #ecefea;
+  --muted: #1e2722;
+  --muted-foreground: #a3ada8;
+  --accent: #1e2722;
+  --accent-foreground: #ecefea;
+  --destructive: #ff8a7a;
+
+  --border: #26302b;
+  --input: #36423c;
+  --ring: #8fa6ff;
+
+  --chart-1: #5fc898;
+  --chart-2: #f0a45c;
+  --chart-3: #aeb8c2;
+  --chart-4: #ff8a7a;
+  --chart-5: #8fa6ff;
+
+  --matched: #5fc898;
+  --matched-soft: #11281e;
+  --unmatched: #f0a45c;
+  --unmatched-soft: #2c1e10;
+  --unverified: #aeb8c2;
+  --unverified-soft: #1d2329;
+  --alert: #ff8a7a;
+  --alert-soft: #32130f;
+
+  --ink-2: #d3d9d5;
+  --brand: #8fa6ff;
 }
 
 @layer base {
