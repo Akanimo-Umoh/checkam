@@ -6,6 +6,11 @@
     "pidgin": "Pidgin",
     "disclaimer": "CheckAm dey help you check product information. E no fit replace di advice of pharmacist or doctor."
   },
+  "notFound": {
+    "title": "We no fit find dis page",
+    "body": "Maybe di link don old or dem type am wrong. Your medicine checks dey okay.",
+    "home": "Check medicine"
+  },
   "check": {
     "title": "Type di NAFDAC number",
     "intro": "You go see am for di pack, mostly near di name of di company wey make am. E dey look like 04-1234 or A4-1234.",

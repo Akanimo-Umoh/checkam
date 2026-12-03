@@ -6,6 +6,11 @@
     "pidgin": "Pidgin",
     "disclaimer": "CheckAm helps you check product information. It does not replace the advice of a pharmacist or doctor."
   },
+  "notFound": {
+    "title": "We can't find this page",
+    "body": "The link may be old or typed wrong. Your medicine checks aren't affected.",
+    "home": "Check a medicine"
+  },
   "check": {
     "title": "Type the NAFDAC number",
     "intro": "You'll find it on the pack, often near the maker's name. It looks like 04-1234 or A4-1234.",
