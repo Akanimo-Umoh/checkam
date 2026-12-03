@@ -6,6 +6,27 @@
     "pidgin": "Pidgin",
     "disclaimer": "CheckAm helps you check product information. It does not replace the advice of a pharmacist or doctor."
   },
+  "notFound": {
+    "title": "We can't find this page",
+    "body": "The link may be old or typed wrong. Your medicine checks aren't affected.",
+    "home": "Check a medicine"
+  },
+  "check": {
+    "title": "Type the NAFDAC number",
+    "intro": "You'll find it on the pack, often near the maker's name. It looks like 04-1234 or A4-1234.",
+    "numberLabel": "NAFDAC Reg. No.",
+    "numberPlaceholder": "e.g. A4-3489",
+    "nameLabel": "Product name",
+    "namePlaceholder": "e.g. Amatem Forte",
+    "nameHint": "The name on the pack. Words like tablets or syrup aren't needed.",
+    "submit": "Check",
+    "checking": "Checking…",
+    "errors": {
+      "missing_number": "Type the NAFDAC number from the pack.",
+      "missing_name": "Type the product name from the pack.",
+      "name_too_vague": "Add the product's name, not only its form. For example \"Amatem Forte\", not \"tablets\"."
+    }
+  },
   "result": {
     "matched": {
       "label": "Matched",
@@ -16,7 +37,9 @@
       "label": "Unmatched",
       "title": "No matching record found",
       "body": "We could not find a registration record matching this product. This does not by itself mean there is a problem with the product. Show it to a pharmacist, or contact NAFDAC for guidance.",
-      "borrowed": "This NAFDAC number is registered to a different product: {name}."
+      "borrowed": "This NAFDAC number is registered to a different product: {name}.",
+      "notFound": "We couldn't find NAFDAC number {number} in NAFDAC's records.",
+      "noLongerListed": "This product used to be on NAFDAC's list, but it isn't anymore. We last saw it on {date}."
     },
     "unverified": {
       "label": "Unverified",
@@ -27,6 +50,32 @@
       "label": "Official alert",
       "title": "NAFDAC has issued an alert",
       "body": "An official alert or recall has been issued for this product or its batch. Please don't ignore this notice. Read the alert and follow NAFDAC's instructions. If you have already used the product or need help, talk to a pharmacist or doctor."
-    }
+    },
+    "youChecked": "You checked",
+    "recordHeading": "NAFDAC's record",
+    "fields": {
+      "number": "NAFDAC No.",
+      "maker": "Maker",
+      "form": "Form and strength",
+      "registration": "Registration"
+    },
+    "registration": {
+      "active": "Registered, valid until {date}",
+      "renewal": "Renewal in progress",
+      "renewalNote": "The certificate date ({date}) has passed. NAFDAC lists this product as Ongoing Renewal, which is normal while a renewal is processed. Check the expiry date on the pack itself.",
+      "expired": "Registration expired on {date}",
+      "expiredNote": "NAFDAC's record shows this registration has expired, with no renewal listed. Ask a pharmacist before you buy.",
+      "unknown": "No expiry date on NAFDAC's record"
+    },
+    "shared": {
+      "row": "{count, plural, one {# other product uses} other {# other products use}} this number",
+      "open": "See which",
+      "title": "Other products on {number}",
+      "guestBody": "Some NAFDAC numbers cover more than one product, such as different forms or strengths. Sign in to see the full list.",
+      "guestButton": "Sign in to see the list",
+      "close": "Close"
+    },
+    "source": "Source: NAFDAC Greenbook · last updated {date}",
+    "sourceNoDate": "Source: NAFDAC Greenbook"
   }
 }

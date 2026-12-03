@@ -8,6 +8,8 @@ export interface MedicineRecord {
   expiryDate: string | null // YYYY-MM-DD
   refreshId: number | null // which load last saw it
   lastSeenAt: string // ISO time
+  form?: string | null // e.g. "Tablet", "Capsule": shown on the result card
+  strength?: string | null // e.g. "80 mg; 480 mg": shown on the result card
 }
 
 /** What the user gives us. */
