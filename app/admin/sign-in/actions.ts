@@ -34,7 +34,7 @@ export async function sendCode(
     return {
       email,
       sent: false,
-      error: "Too many codes sent. Wait a few minutes and try again.",
+      error: "Too many codes sent. Wait a minute and try again.",
     }
   }
   if (error) console.error("Admin sign-in: send code", error.message)
