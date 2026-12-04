@@ -1,3 +1,5 @@
+import Link from "next/link"
+import { buttonVariants } from "@/components/ui/button"
 import { createClient } from "@/lib/supabase/server"
 
 export default async function AdminHome() {
@@ -36,9 +38,9 @@ export default async function AdminHome() {
           </span>
         </div>
       </div>
-      <p className="text-body-sm text-muted-foreground">
-        Managing alerts arrives in the next lesson.
-      </p>
+      <Link href="/admin/alerts" className={`${buttonVariants()} self-start`}>
+        Manage alerts
+      </Link>
     </div>
   )
 }
