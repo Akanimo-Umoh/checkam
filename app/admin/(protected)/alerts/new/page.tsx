@@ -1,6 +1,8 @@
 import Link from "next/link"
-import { AlertForm } from "@/components/admin/alert-form"
-import { emptyRaw } from "@/lib/alerts/form"
+import { NewAlert } from "@/components/admin/new-alert"
+
+// Fetching NAFDAC's page plus the AI call can take a few seconds.
+export const maxDuration = 60
 
 export default function NewAlertPage() {
   return (
@@ -11,11 +13,10 @@ export default function NewAlertPage() {
       <div className="flex flex-col gap-2">
         <h1 className="font-heading text-display-lg">New alert</h1>
         <p className="text-body-sm text-muted-foreground">
-          Copy each field from NAFDAC&apos;s notice exactly. It saves as a
-          draft. Nobody sees it until you publish.
+          Every new alert is a draft. Nobody sees it until you publish.
         </p>
       </div>
-      <AlertForm initial={emptyRaw()} />
+      <NewAlert />
     </div>
   )
 }

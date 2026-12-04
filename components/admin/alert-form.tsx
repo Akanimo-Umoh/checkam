@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import {
   ALERT_KIND_LABELS,
   ALERT_KINDS,
+  type AlertErrors,
   type AlertRaw,
 } from "@/lib/alerts/form"
 
@@ -18,20 +19,29 @@ const fieldClass =
 interface AlertFormProps {
   id?: string
   initial: AlertRaw
+  initialErrors?: AlertErrors // e.g. fields the AI couldn't fill
+  aiDrafted?: boolean // this new alert started as an AI draft
   live?: boolean // already published: saving changes what users see
 }
 
-export function AlertForm({ id, initial, live = false }: AlertFormProps) {
+export function AlertForm({
+  id,
+  initial,
+  initialErrors,
+  aiDrafted = false,
+  live = false,
+}: AlertFormProps) {
   const [state, action, saving] = useActionState<SaveState, FormData>(
     saveAlert,
     null
   )
   const v = state?.raw ?? initial
-  const e = state?.errors ?? {}
+  const e = state?.errors ?? (state ? {} : (initialErrors ?? {}))
 
   return (
     <form action={action} noValidate className="flex flex-col gap-5">
       {id && <input type="hidden" name="id" value={id} />}
+      {aiDrafted && <input type="hidden" name="aiDrafted" value="1" />}
 
       {live && (
         <p className="rounded-xl bg-alert-soft p-4 text-body-sm text-foreground">
