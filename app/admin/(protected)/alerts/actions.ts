@@ -13,6 +13,7 @@ import {
   type AlertRaw,
 } from "@/lib/alerts/form"
 import { requireAdmin } from "@/lib/auth/admin"
+import { AiError } from "@/lib/ai/groq"
 
 export type SaveState = {
   raw: AlertRaw
@@ -94,6 +95,12 @@ export async function draftFromLink(
     raw = await draftAlertFromNotice(notice)
   } catch (error) {
     if (error instanceof NoticeError) return { error: error.message }
+    if (error instanceof AiError && error.message === "rate_limited") {
+      return {
+        error:
+          "The AI's free limit is used up for the moment. Try again in a minute, or use “Fill in myself”.",
+      }
+    }
     console.error("Admin: AI draft failed", error)
     return {
       error:
