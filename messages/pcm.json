@@ -47,7 +47,7 @@
       "title": "We no see record wey match",
       "body": "We no fit find registration record wey match dis product. Dis one no mean say di product get problem. Abeg show am to pharmacist, or contact NAFDAC make dem guide you.",
       "borrowed": "Dis NAFDAC number na for anoda product: {name}.",
-      "notFound": "We no fit find NAFDAC number {number} for NAFDAC record.",
+      "notFound": "We no fit find NAFDAC number {number} for NAFDAC Greenbook. Some products wey dem just approve or list, mostly herbal ones, never enter Greenbook, so you fit also check di number for NAFDAC NAPAMS portal.",
       "noLongerListed": "Dis product bin dey NAFDAC list before, but e no dey dere again. Di last time we see am na {date}."
     },
     "unverified": {
@@ -72,6 +72,10 @@
         "unregistered": "Product wey no register",
         "safety": "Safety alert"
       }
+    },
+    "lookalike": {
+      "body": "NAFDAC don warn about one product wey no register, wey get similar name ({names}). Di alert no be for di product wey dem register under {number}, so make sure say dat number dey your pack.",
+      "readNotice": "Read NAFDAC notice"
     },
     "youChecked": "Wetin you check",
     "recordHeading": "Wetin NAFDAC record talk",

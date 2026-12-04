@@ -33,6 +33,8 @@ export interface CheckOutcome {
   batchQuestion: AlertRecord[] | null
   /** Alert on other batches, shown under the result. */
   batchNote: BatchNote | null
+  /** Alerts about a similarly named product that isn't the user's. */
+  lookalikes: AlertRecord[]
 }
 
 const SYSTEM_ERROR: CheckResult = { kind: "unverified", reason: "system_error" }
@@ -43,6 +45,7 @@ function failed(dataUpdatedAt: string | null): CheckOutcome {
     dataUpdatedAt,
     batchQuestion: null,
     batchNote: null,
+    lookalikes: [],
   }
 }
 
@@ -108,6 +111,7 @@ export async function runCheck(
       dataUpdatedAt,
       batchQuestion: null,
       batchNote: null,
+      lookalikes: [],
     }
   }
 

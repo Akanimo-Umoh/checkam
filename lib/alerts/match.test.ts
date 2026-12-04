@@ -16,6 +16,7 @@ function alert(over: Partial<AlertRecord>): AlertRecord {
     summary: "Test only.",
     productNames: ["Testamol 500 mg Tablets"],
     nafdacNos: ["A4-1234"],
+    unaffectedNafdacNos: [],
     batchNumbers: [],
     sourceUrl: "https://nafdac.gov.ng/test",
     issuedOn: "2026-11-20",
@@ -59,7 +60,7 @@ describe("checkAlerts", () => {
       { nafdacNo: " a4 – 1234 ", productName: "Testamol" },
       [alert({})]
     )
-    expect(r).toMatchObject({ kind: "alert", scope: "product" })
+    expect(r).toMatchObject({ kind: "alert", scope: "product", via: "number" })
   })
 
   it("catches a fake pack by name even with a made-up number", () => {
@@ -67,7 +68,7 @@ describe("checkAlerts", () => {
     const r = checkAlerts({ nafdacNo: "B4-9998", productName: "Testamol" }, [
       fake,
     ])
-    expect(r.kind).toBe("alert")
+    expect(r).toMatchObject({ kind: "alert", via: "name" })
   })
 
   it("asks for the batch when the alert names batches", () => {
@@ -105,5 +106,18 @@ describe("checkAlerts", () => {
       whole,
     ])
     expect(r.kind === "alert" && r.alert.id).toBe("whole")
+  })
+
+  it("never alerts a registered look-alike the notice says is not affected", () => {
+    const menofix = alert({
+      kind: "unregistered",
+      productNames: ["Menofix Capsules"],
+      nafdacNos: [],
+      unaffectedNafdacNos: ["A7-103321L", "A7-103342L"],
+    })
+    const r = checkAlerts({ nafdacNo: "a7-103321l", productName: "Menofix" }, [
+      menofix,
+    ])
+    expect(r.kind).toBe("lookalike")
   })
 })

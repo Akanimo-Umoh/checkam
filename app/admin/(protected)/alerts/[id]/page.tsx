@@ -27,7 +27,7 @@ export default async function AlertPage({
   const { data: alert } = await supabase
     .from("alerts")
     .select(
-      "id, status, kind, alert_no, title, summary, product_names, nafdac_nos, batch_numbers, manufacturer, source_url, issued_on, published_at, ai_drafted"
+      "id, status, kind, alert_no, title, summary, product_names, nafdac_nos, unaffected_nafdac_nos, batch_numbers, manufacturer, source_url, issued_on, published_at, ai_drafted"
     )
     .eq("id", id)
     .maybeSingle()

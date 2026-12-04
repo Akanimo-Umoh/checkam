@@ -38,6 +38,7 @@ export async function checkAction(
       dataUpdatedAt: null,
       batchQuestion: null,
       batchNote: null,
+      lookalikes: [],
       nafdacNo,
       productName,
       batchNo,

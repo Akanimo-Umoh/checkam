@@ -122,13 +122,27 @@ export function AlertForm({
       <Field
         label="NAFDAC numbers"
         htmlFor="nafdacNos"
-        hint="One per line. Leave empty if the notice gives none."
+        hint="Only the product(s) the alert is about. Leave empty if the notice gives none."
       >
         <textarea
           id="nafdacNos"
           name="nafdacNos"
           rows={2}
           defaultValue={v.nafdacNos}
+          className={fieldClass}
+        />
+      </Field>
+
+      <Field
+        label="Registered look-alikes NOT affected"
+        htmlFor="unaffectedNafdacNos"
+        hint="NAFDAC numbers the notice says are registered and fine (e.g. a similar name). People checking these won't get this alert."
+      >
+        <textarea
+          id="unaffectedNafdacNos"
+          name="unaffectedNafdacNos"
+          rows={2}
+          defaultValue={v.unaffectedNafdacNos}
           className={fieldClass}
         />
       </Field>
