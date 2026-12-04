@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest"
-import { checkAlerts, normaliseBatch, strongNameMatch } from "./match"
+import {
+  checkAlerts,
+  looksLikeBatch,
+  normaliseBatch,
+  strongNameMatch,
+} from "./match"
 import type { AlertRecord } from "./types"
 
 function alert(over: Partial<AlertRecord>): AlertRecord {
@@ -21,6 +26,15 @@ function alert(over: Partial<AlertRecord>): AlertRecord {
 describe("normaliseBatch", () => {
   it("ignores case, spaces and dashes", () => {
     expect(normaliseBatch(" ax-0877 ")).toBe("AX0877")
+  })
+})
+
+describe("looksLikeBatch", () => {
+  it("accepts batch numbers and rejects sentences", () => {
+    expect(looksLikeBatch("DFG4606A")).toBe(true)
+    expect(looksLikeBatch("ax-0877")).toBe(true)
+    expect(looksLikeBatch("I can't find the batch number")).toBe(false)
+    expect(looksLikeBatch("no")).toBe(false)
   })
 })
 

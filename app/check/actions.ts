@@ -1,5 +1,6 @@
 "use server"
 
+import { looksLikeBatch } from "@/lib/alerts/match"
 import { runCheck, type CheckOutcome } from "@/lib/check/run"
 
 export type CheckState =
@@ -12,10 +13,16 @@ export async function checkAction(
 ): Promise<CheckState> {
   const nafdacNo = String(formData.get("nafdacNo") ?? "").slice(0, 40)
   const productName = String(formData.get("productName") ?? "").slice(0, 200)
-  const batchNo = String(formData.get("batchNo") ?? "")
+  const typedBatch = String(formData.get("batchNo") ?? "")
     .trim()
     .slice(0, 40)
-  const batchUnknown = formData.get("batchUnknown") === "1"
+
+  // Text that isn't a batch number ("I can't find it") counts the same as
+  // pressing "I can't find the batch number": we never treat it as a batch.
+  const batchUnknown =
+    formData.get("batchUnknown") === "1" ||
+    (typedBatch !== "" && !looksLikeBatch(typedBatch))
+  const batchNo = batchUnknown ? "" : typedBatch
 
   try {
     const outcome = await runCheck(

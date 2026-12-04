@@ -8,6 +8,15 @@ export function normaliseBatch(value: string): string {
 }
 
 /**
+ * Real batch numbers are short and contain digits: "DFG4606A", "AX0877".
+ * Typed text like "I can't find it" is not a batch number.
+ */
+export function looksLikeBatch(value: string): boolean {
+  const batch = normaliseBatch(value)
+  return batch.length >= 3 && batch.length <= 20 && /\d/.test(batch)
+}
+
+/**
  * Every meaningful word on each side is found on the other (typos allowed).
  * "Postinor" matches "Postinor 2", but "Paracetamol" does NOT match "Emzor Paracetamol".
  */
