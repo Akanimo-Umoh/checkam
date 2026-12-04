@@ -1,70 +1,63 @@
-import type Anthropic from "@anthropic-ai/sdk"
 import { ALERT_KINDS, type AlertRaw } from "@/lib/alerts/form"
-import { AI_MODEL, anthropic } from "./client"
 import type { Notice } from "./fetch-notice"
+import { groqJson } from "./groq"
 
-const TOOL: Anthropic.Tool = {
-  name: "save_alert_draft",
-  description:
-    "Save the details of one NAFDAC public alert, exactly as the notice states them.",
-  input_schema: {
-    type: "object",
-    properties: {
-      kind: {
-        type: "string",
-        enum: ALERT_KINDS,
-        description:
-          "recall = a recall; falsified = counterfeit, fake, substandard or falsified product; unregistered = sold without NAFDAC registration; safety = any other safety warning.",
-      },
-      alert_no: {
-        type: "string",
-        description:
-          'As printed, e.g. "Public Alert No. 033/2026". Empty if none.',
-      },
-      title: { type: "string", description: "The notice's title." },
-      summary: {
-        type: "string",
-        description:
-          "Your own words: one or two short sentences for the public saying what is affected, why, and what to do.",
-      },
-      product_names: {
-        type: "array",
-        items: { type: "string" },
-        description: "Product names as printed.",
-      },
-      nafdac_nos: {
-        type: "array",
-        items: { type: "string" },
-        description:
-          "Only NAFDAC registration numbers printed in the notice. Empty if none.",
-      },
-      batch_numbers: {
-        type: "array",
-        items: { type: "string" },
-        description:
-          "Only batch or lot numbers printed in the notice. Empty if it names none.",
-      },
-      manufacturer: {
-        type: "string",
-        description: "As printed. Empty if none.",
-      },
-      issued_on: {
-        type: "string",
-        description: "The release date as YYYY-MM-DD. Empty if not printed.",
-      },
+/** What the AI must return. Strict mode: every field required, nothing extra. */
+const SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  properties: {
+    kind: {
+      type: "string",
+      enum: ALERT_KINDS,
+      description:
+        "recall = a recall; falsified = counterfeit, fake, substandard or falsified product; unregistered = sold without NAFDAC registration; safety = any other safety warning.",
     },
-    required: [
-      "kind",
-      "alert_no",
-      "title",
-      "summary",
-      "product_names",
-      "nafdac_nos",
-      "batch_numbers",
-      "manufacturer",
-      "issued_on",
-    ],
+    alert_no: {
+      type: "string",
+      description:
+        'As printed, e.g. "Public Alert No. 033/2026". Empty if none.',
+    },
+    title: { type: "string", description: "The notice's title." },
+    summary: {
+      type: "string",
+      description:
+        "Your own words: one or two short sentences for the public saying what is affected, why, and what to do.",
+    },
+    product_names: {
+      type: "array",
+      items: { type: "string" },
+      description: "Product names as printed.",
+    },
+    nafdac_nos: {
+      type: "array",
+      items: { type: "string" },
+      description:
+        "Only NAFDAC registration numbers printed in the notice. Empty if none.",
+    },
+    batch_numbers: {
+      type: "array",
+      items: { type: "string" },
+      description:
+        "Only batch or lot numbers printed in the notice. Empty if it names none.",
+    },
+    manufacturer: { type: "string", description: "As printed. Empty if none." },
+    issued_on: {
+      type: "string",
+      description: "The release date as YYYY-MM-DD. Empty if not printed.",
+    },
   },
+  required: [
+    "kind",
+    "alert_no",
+    "title",
+    "summary",
+    "product_names",
+    "nafdac_nos",
+    "batch_numbers",
+    "manufacturer",
+    "issued_on",
+  ],
 }
 
 const SYSTEM = `You copy details from a NAFDAC public alert into a form. A human admin checks every field before anything is published.
@@ -76,25 +69,13 @@ Rules:
 
 /** Server only. Returns the draft as form text, ready for parseAlertForm. */
 export async function draftAlertFromNotice(notice: Notice): Promise<AlertRaw> {
-  const response = await anthropic().messages.create({
-    model: AI_MODEL,
-    max_tokens: 1024,
+  const input = await groqJson({
     system: SYSTEM,
-    tools: [TOOL],
-    tool_choice: { type: "tool", name: TOOL.name },
-    messages: [
-      {
-        role: "user",
-        content: `Notice title: ${notice.title}\n\n<notice>\n${notice.text}\n</notice>`,
-      },
-    ],
+    user: `Notice title: ${notice.title}\n\n<notice>\n${notice.text}\n</notice>`,
+    schemaName: "alert_draft",
+    schema: SCHEMA,
   })
-
-  const block = response.content.find((b) => b.type === "tool_use")
-  if (!block || block.type !== "tool_use")
-    throw new Error("The AI didn't return a draft")
-
-  return toRaw(block.input as Record<string, unknown>, notice.url)
+  return toRaw(input, notice.url)
 }
 
 const text = (v: unknown) => (typeof v === "string" ? v.trim() : "")
