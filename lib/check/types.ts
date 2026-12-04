@@ -1,3 +1,5 @@
+import type { AlertRecord } from "@/lib/alerts/types"
+
 /** One NAFDAC record, as the check needs it (a slice of the medicines table). */
 export interface MedicineRecord {
   productId: string
@@ -16,6 +18,7 @@ export interface MedicineRecord {
 export interface CheckInput {
   nafdacNo: string
   productName: string
+  batchNo?: string | null // only asked for when an alert names batches
 }
 
 /** Facts about "now", passed in so tests are repeatable. */
@@ -52,3 +55,15 @@ export type CheckResult =
       reason:
         "missing_number" | "missing_name" | "name_too_vague" | "system_error"
     }
+  | {
+      kind: "alert"
+      alert: AlertRecord
+      scope: "product" | "batch"
+      record: MedicineRecord | null // the matched NAFDAC record, if there was one
+    }
+
+/** An alert about OTHER batches of this product, shown under a normal result. */
+export interface BatchNote {
+  alerts: AlertRecord[]
+  batchKnown: boolean // false when the user couldn't find their batch number
+}
