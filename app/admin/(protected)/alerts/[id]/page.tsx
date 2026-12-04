@@ -2,11 +2,12 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { AlertForm } from "@/components/admin/alert-form"
 import { StatusBadge } from "@/components/admin/status-badge"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import { rowToRaw, type AlertDbRow } from "@/lib/alerts/form"
 import { formatDateTime } from "@/lib/format"
 import { createClient } from "@/lib/supabase/server"
 import { setAlertStatus } from "../actions"
+import { SubmitButton } from "@/components/admin/submit-button"
 
 export default async function AlertPage({
   params,
@@ -97,9 +98,9 @@ export default async function AlertPage({
                 Tick the box to confirm before publishing.
               </p>
             )}
-            <Button type="submit" className="self-start">
+            <SubmitButton pendingText="Publishing…" className="self-start">
               Publish to users
-            </Button>
+            </SubmitButton>
           </form>
         )}
         {alert.status === "published" && (
@@ -111,9 +112,13 @@ export default async function AlertPage({
               Live: users checking these products see this alert. Withdraw it if
               NAFDAC lifts it or it was wrong. It&apos;s kept, not deleted.
             </p>
-            <Button type="submit" variant="outline" className="self-start">
+            <SubmitButton
+              pendingText="Withdrawing…"
+              variant="outline"
+              className="self-start"
+            >
               Withdraw alert
-            </Button>
+            </SubmitButton>
           </form>
         )}
         {alert.status === "withdrawn" && (
@@ -124,9 +129,13 @@ export default async function AlertPage({
             <p className="text-body-sm text-ink-2">
               Withdrawn: users no longer see it.
             </p>
-            <Button type="submit" variant="outline" className="self-start">
+            <SubmitButton
+              pendingText="Moving…"
+              variant="outline"
+              className="self-start"
+            >
               Move back to draft
-            </Button>
+            </SubmitButton>
           </form>
         )}
       </section>
