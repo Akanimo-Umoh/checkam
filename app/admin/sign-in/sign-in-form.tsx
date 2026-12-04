@@ -2,77 +2,50 @@
 
 import { useActionState } from "react"
 import { Button } from "@/components/ui/button"
-import {
-  sendCode,
-  verifyCode,
-  type SendState,
-  type VerifyState,
-} from "./actions"
+import { sendLink, type SendState } from "./actions"
 
 const fieldClass =
   "h-13 w-full rounded-md border-[1.5px] border-input bg-card px-4 text-body text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:outline-none"
 
 export function SignInForm() {
-  const [sent, sendAction, sending] = useActionState<SendState, FormData>(
-    sendCode,
+  const [state, action, sending] = useActionState<SendState, FormData>(
+    sendLink,
     null
   )
-  const [verified, verifyAction, verifying] = useActionState<
-    VerifyState,
-    FormData
-  >(verifyCode, null)
 
-  if (!sent?.sent) {
+  if (state?.sent) {
     return (
-      <form action={sendAction} className="flex flex-col gap-4" noValidate>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="email" className="text-label-sm">
-            Email
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            defaultValue={sent?.email ?? ""}
-            className={fieldClass}
-          />
-          {sent?.error && (
-            <p className="text-meta text-destructive">{sent.error}</p>
-          )}
-        </div>
-        <Button type="submit" disabled={sending}>
-          {sending ? "Sending…" : "Send me a code"}
-        </Button>
-      </form>
+      <div className="flex flex-col gap-3 rounded-2xl bg-muted p-5">
+        <p className="text-title">Check your email</p>
+        <p className="text-body-sm text-ink-2">
+          If <strong>{state.email}</strong> is an admin, a sign-in link is on
+          its way. Open it <strong>in this same browser</strong>. It can take a
+          minute, and the link works once.
+        </p>
+      </div>
     )
   }
 
   return (
-    <form action={verifyAction} className="flex flex-col gap-4" noValidate>
-      <p className="text-body-sm text-ink-2">
-        If <strong>{sent.email}</strong> is an admin, a code is on its way. It
-        can take a minute.
-      </p>
-      <input type="hidden" name="email" value={sent.email} />
+    <form action={action} className="flex flex-col gap-4" noValidate>
       <div className="flex flex-col gap-2">
-        <label htmlFor="code" className="text-label-sm">
-          Code from the email
+        <label htmlFor="email" className="text-label-sm">
+          Email
         </label>
         <input
-          id="code"
-          name="code"
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          autoFocus
-          className={`${fieldClass} tracking-[0.3em]`}
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          defaultValue={state?.email ?? ""}
+          className={fieldClass}
         />
-        {verified?.error && (
-          <p className="text-meta text-destructive">{verified.error}</p>
+        {state?.error && (
+          <p className="text-meta text-destructive">{state.error}</p>
         )}
       </div>
-      <Button type="submit" disabled={verifying}>
-        {verifying ? "Checking…" : "Sign in"}
+      <Button type="submit" disabled={sending}>
+        {sending ? "Sending…" : "Email me a sign-in link"}
       </Button>
     </form>
   )

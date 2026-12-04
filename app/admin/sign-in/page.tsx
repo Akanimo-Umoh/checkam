@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 export default async function AdminSignInPage({
   searchParams,
 }: {
-  searchParams: Promise<{ denied?: string }>
+  searchParams: Promise<{ denied?: string; error?: string }>
 }) {
-  const { denied } = await searchParams
+  const { denied, error } = await searchParams
 
   return (
     <main className="mx-auto flex min-h-svh w-full max-w-sm flex-col justify-center gap-6 px-5">
@@ -26,6 +26,13 @@ export default async function AdminSignInPage({
       {denied && (
         <p className="rounded-xl bg-unmatched-soft p-4 text-body-sm text-foreground">
           This account isn&apos;t an admin. Sign in with an admin email.
+        </p>
+      )}
+
+      {error === "link" && (
+        <p className="rounded-xl bg-unmatched-soft p-4 text-body-sm text-foreground">
+          That link didn&apos;t work. It may have been used already, or opened
+          in a different browser. Ask for a new one below.
         </p>
       )}
 
