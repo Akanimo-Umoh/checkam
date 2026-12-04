@@ -13,10 +13,15 @@ export default async function AlertPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>
-  searchParams: Promise<{ saved?: string; confirm?: string }>
+  searchParams: Promise<{
+    saved?: string
+    confirm?: string
+    ai?: string
+    exists?: string
+  }>
 }) {
   const { id } = await params
-  const { saved, confirm } = await searchParams
+  const { saved, confirm, ai, exists } = await searchParams
 
   const supabase = await createClient()
   const { data: alert } = await supabase
@@ -58,6 +63,18 @@ export default async function AlertPage({
         </a>
       </div>
 
+      {ai && (
+        <p className="rounded-xl bg-unverified-soft p-4 text-body-sm text-foreground">
+          The AI drafted this from the notice. Open the notice and check every
+          field, especially product names, batch numbers and the date, before
+          you publish.
+        </p>
+      )}
+      {exists && (
+        <p className="rounded-xl bg-unverified-soft p-4 text-body-sm text-foreground">
+          This notice is already here, so nothing new was drafted.
+        </p>
+      )}
       {saved && <p className="text-body-sm text-matched">Saved as a draft.</p>}
 
       {/* Status: publish / withdraw / back to draft */}
