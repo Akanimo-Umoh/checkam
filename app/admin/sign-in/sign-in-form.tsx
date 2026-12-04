@@ -1,52 +1,92 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { sendLink, type SendState } from "./actions"
+import {
+  sendCode,
+  verifyCode,
+  type SendState,
+  type VerifyState,
+} from "./actions"
 
 const fieldClass =
   "h-13 w-full rounded-md border-[1.5px] border-input bg-card px-4 text-body text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:outline-none"
 
 export function SignInForm() {
-  const [state, action, sending] = useActionState<SendState, FormData>(
-    sendLink,
+  // Changing the key throws away both steps' state: "Use a different email".
+  const [attempt, setAttempt] = useState(0)
+  return <Steps key={attempt} onRestart={() => setAttempt((n) => n + 1)} />
+}
+
+function Steps({ onRestart }: { onRestart: () => void }) {
+  const [sent, sendAction, sending] = useActionState<SendState, FormData>(
+    sendCode,
     null
   )
+  const [verified, verifyAction, verifying] = useActionState<
+    VerifyState,
+    FormData
+  >(verifyCode, null)
 
-  if (state?.sent) {
+  // Step 1: the email.
+  if (!sent?.sent) {
     return (
-      <div className="flex flex-col gap-3 rounded-2xl bg-muted p-5">
-        <p className="text-title">Check your email</p>
-        <p className="text-body-sm text-ink-2">
-          If <strong>{state.email}</strong> is an admin, a sign-in link is on
-          its way. Open it <strong>in this same browser</strong>. It can take a
-          minute, and the link works once.
-        </p>
-      </div>
+      <form action={sendAction} className="flex flex-col gap-4" noValidate>
+        <div className="flex flex-col gap-2">
+          <label htmlFor="email" className="text-label-sm">
+            Email
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            defaultValue={sent?.email ?? ""}
+            className={fieldClass}
+          />
+          {sent?.error && (
+            <p className="text-meta text-destructive">{sent.error}</p>
+          )}
+        </div>
+        <Button type="submit" disabled={sending}>
+          {sending ? "Sending…" : "Send me a code"}
+        </Button>
+      </form>
     )
   }
 
+  // Step 2: the code from the email.
   return (
-    <form action={action} className="flex flex-col gap-4" noValidate>
-      <div className="flex flex-col gap-2">
-        <label htmlFor="email" className="text-label-sm">
-          Email
-        </label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          defaultValue={state?.email ?? ""}
-          className={fieldClass}
-        />
-        {state?.error && (
-          <p className="text-meta text-destructive">{state.error}</p>
-        )}
-      </div>
-      <Button type="submit" disabled={sending}>
-        {sending ? "Sending…" : "Email me a sign-in link"}
+    <div className="flex flex-col gap-4">
+      <form action={verifyAction} className="flex flex-col gap-4" noValidate>
+        <p className="text-body-sm text-ink-2">
+          If <strong>{sent.email}</strong> is an admin, a code is on its way. It
+          can take a minute. Check spam if it doesn&apos;t arrive.
+        </p>
+        <input type="hidden" name="email" value={sent.email} />
+        <div className="flex flex-col gap-2">
+          <label htmlFor="code" className="text-label-sm">
+            Code from the email
+          </label>
+          <input
+            id="code"
+            name="code"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            autoFocus
+            className={`${fieldClass} tracking-[0.3em]`}
+          />
+          {verified?.error && (
+            <p className="text-meta text-destructive">{verified.error}</p>
+          )}
+        </div>
+        <Button type="submit" disabled={verifying}>
+          {verifying ? "Checking…" : "Sign in"}
+        </Button>
+      </form>
+      <Button type="button" variant="ghost" onClick={onRestart}>
+        Use a different email
       </Button>
-    </form>
+    </div>
   )
 }
