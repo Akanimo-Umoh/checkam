@@ -46,13 +46,19 @@ export function todayInLagos(now: Date = new Date()): string {
   }).format(now)
 }
 
-/** The record the result is about, if there is one. */
+/** The NAFDAC record the result is about, if there is one. */
 export function resultProductId(result: CheckResult): string | null {
   if (result.kind === "matched") return result.match.record.productId
+  if (result.kind === "alert") return result.record?.productId ?? null
   if (result.kind === "unmatched" && result.reason === "no_longer_listed") {
     return result.match.record.productId
   }
   return null
+}
+
+/** The alert the result showed, if any. */
+export function resultAlertId(result: CheckResult): string | null {
+  return result.kind === "alert" ? result.alert.id : null
 }
 
 export function resultReason(result: CheckResult): string | null {
