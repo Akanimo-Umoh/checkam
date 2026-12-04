@@ -25,6 +25,15 @@
       "missing_number": "Type di NAFDAC number wey dey di pack.",
       "missing_name": "Type di product name wey dey di pack.",
       "name_too_vague": "Write di product name, no be only di form. Like \"Amatem Forte\", no be \"tablets\"."
+    },
+    "batchQuestion": {
+      "title": "Which batch dey your pack?",
+      "body": "NAFDAC don give alert for some batches of dis product. Type your batch number make we see if your own dey among dem.",
+      "label": "Batch number",
+      "placeholder": "e.g. AX0877",
+      "hint": "Look for \"Batch\", \"Lot\" or \"B. No.\" near di expiry date.",
+      "submit": "Check my batch",
+      "unknown": "I no fit find di batch number"
     }
   },
   "result": {
@@ -49,7 +58,20 @@
     "alert": {
       "label": "Official alert",
       "title": "NAFDAC don give alert",
-      "body": "We see say official alert or recall dey for dis product or im batch. Abeg no take dis notice play. Read di alert well and do wetin NAFDAC talk. If you don already use di product, or you need help, abeg talk to pharmacist or doctor."
+      "body": "We see say official alert or recall dey for dis product or im batch. Abeg no take dis notice play. Read di alert well and do wetin NAFDAC talk. If you don already use di product, or you need help, abeg talk to pharmacist or doctor.",
+      "alertNo": "Alert no.",
+      "issued": "Dem give am",
+      "products": "Products wey dem name",
+      "batches": "Batches",
+      "allBatches": "All di batches of dis product",
+      "batchListed": "Your batch ({batch}) dey among di batches wey dis alert name.",
+      "readNotice": "Read NAFDAC notice",
+      "kinds": {
+        "recall": "Recall",
+        "falsified": "Fake product",
+        "unregistered": "Product wey no register",
+        "safety": "Safety alert"
+      }
     },
     "youChecked": "Wetin you check",
     "recordHeading": "Wetin NAFDAC record talk",
@@ -76,6 +98,11 @@
       "close": "Close"
     },
     "source": "Source: NAFDAC Greenbook · we update am {date}",
-    "sourceNoDate": "Source: NAFDAC Greenbook"
+    "sourceNoDate": "Source: NAFDAC Greenbook",
+    "batchNote": {
+      "known": "NAFDAC don give alert for some batches of dis product ({batches}). Your batch ({batch}) no dey among dem.",
+      "unknown": "NAFDAC don give alert for some batches of dis product ({batches}). Compare dem with di batch number wey dey your pack.",
+      "readNotice": "Read NAFDAC notice"
+    }
   }
 }

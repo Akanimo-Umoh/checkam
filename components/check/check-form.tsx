@@ -30,6 +30,8 @@ export function CheckForm() {
   const numberError = problem === "missing_number" ? problem : null
   const nameError =
     problem === "missing_name" || problem === "name_too_vague" ? problem : null
+  const askBatch = Boolean(state?.batchQuestion)
+  const showBatch = askBatch || Boolean(state?.batchNo)
 
   return (
     <div className="flex flex-col gap-6">
@@ -87,13 +89,66 @@ export function CheckForm() {
           )}
         </div>
 
+        {showBatch && (
+          <div
+            className={
+              askBatch
+                ? "flex flex-col gap-3 rounded-2xl bg-alert-soft p-4"
+                : "flex flex-col gap-2"
+            }
+          >
+            {askBatch && (
+              <div className="flex flex-col gap-1">
+                <p className="text-title">{t("batchQuestion.title")}</p>
+                <p className="text-body-sm text-ink-2">
+                  {t("batchQuestion.body")}
+                </p>
+              </div>
+            )}
+            <label htmlFor="batchNo" className="text-label-sm">
+              {t("batchQuestion.label")}
+            </label>
+            <input
+              id="batchNo"
+              name="batchNo"
+              defaultValue={state?.batchNo ?? ""}
+              placeholder={t("batchQuestion.placeholder")}
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+              autoFocus={askBatch}
+              aria-describedby="batchNo-hint"
+              className={fieldClass}
+            />
+            <p id="batchNo-hint" className="text-meta text-muted-foreground">
+              {t("batchQuestion.hint")}
+            </p>
+          </div>
+        )}
+
         <Button type="submit" disabled={pending}>
-          {pending ? t("checking") : t("submit")}
+          {pending
+            ? t("checking")
+            : askBatch
+              ? t("batchQuestion.submit")
+              : t("submit")}
         </Button>
+
+        {askBatch && (
+          <Button
+            type="submit"
+            name="batchUnknown"
+            value="1"
+            variant="ghost"
+            disabled={pending}
+          >
+            {t("batchQuestion.unknown")}
+          </Button>
+        )}
       </form>
 
       <div aria-live="polite">
-        {state && !problem && <ResultCard state={state} />}
+        {state && !problem && !askBatch && <ResultCard state={state} />}
       </div>
     </div>
   )

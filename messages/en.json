@@ -25,6 +25,15 @@
       "missing_number": "Type the NAFDAC number from the pack.",
       "missing_name": "Type the product name from the pack.",
       "name_too_vague": "Add the product's name, not only its form. For example \"Amatem Forte\", not \"tablets\"."
+    },
+    "batchQuestion": {
+      "title": "Which batch is on your pack?",
+      "body": "NAFDAC has issued an alert for some batches of this product. Type your batch number to see if yours is one of them.",
+      "label": "Batch number",
+      "placeholder": "e.g. AX0877",
+      "hint": "Look for \"Batch\", \"Lot\" or \"B. No.\" near the expiry date.",
+      "submit": "Check my batch",
+      "unknown": "I can't find the batch number"
     }
   },
   "result": {
@@ -49,7 +58,20 @@
     "alert": {
       "label": "Official alert",
       "title": "NAFDAC has issued an alert",
-      "body": "An official alert or recall has been issued for this product or its batch. Please don't ignore this notice. Read the alert and follow NAFDAC's instructions. If you have already used the product or need help, talk to a pharmacist or doctor."
+      "body": "An official alert or recall has been issued for this product or its batch. Please don't ignore this notice. Read the alert and follow NAFDAC's instructions. If you have already used the product or need help, talk to a pharmacist or doctor.",
+      "alertNo": "Alert no.",
+      "issued": "Issued",
+      "products": "Products named",
+      "batches": "Batches",
+      "allBatches": "Every batch of this product",
+      "batchListed": "Your batch ({batch}) is one of the batches named in this alert.",
+      "readNotice": "Read NAFDAC's notice",
+      "kinds": {
+        "recall": "Recall",
+        "falsified": "Falsified product",
+        "unregistered": "Unregistered product",
+        "safety": "Safety alert"
+      }
     },
     "youChecked": "You checked",
     "recordHeading": "NAFDAC's record",
@@ -76,6 +98,11 @@
       "close": "Close"
     },
     "source": "Source: NAFDAC Greenbook · last updated {date}",
-    "sourceNoDate": "Source: NAFDAC Greenbook"
+    "sourceNoDate": "Source: NAFDAC Greenbook",
+    "batchNote": {
+      "known": "NAFDAC has issued an alert for some batches of this product ({batches}). Your batch ({batch}) isn't one of them.",
+      "unknown": "NAFDAC has issued an alert for some batches of this product ({batches}). Compare them with the batch number on your pack.",
+      "readNotice": "Read NAFDAC's notice"
+    }
   }
 }
