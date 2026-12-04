@@ -1,0 +1,79 @@
+"use client"
+
+import { useActionState } from "react"
+import { Button } from "@/components/ui/button"
+import {
+  sendCode,
+  verifyCode,
+  type SendState,
+  type VerifyState,
+} from "./actions"
+
+const fieldClass =
+  "h-13 w-full rounded-md border-[1.5px] border-input bg-card px-4 text-body text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:outline-none"
+
+export function SignInForm() {
+  const [sent, sendAction, sending] = useActionState<SendState, FormData>(
+    sendCode,
+    null
+  )
+  const [verified, verifyAction, verifying] = useActionState<
+    VerifyState,
+    FormData
+  >(verifyCode, null)
+
+  if (!sent?.sent) {
+    return (
+      <form action={sendAction} className="flex flex-col gap-4" noValidate>
+        <div className="flex flex-col gap-2">
+          <label htmlFor="email" className="text-label-sm">
+            Email
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            defaultValue={sent?.email ?? ""}
+            className={fieldClass}
+          />
+          {sent?.error && (
+            <p className="text-meta text-destructive">{sent.error}</p>
+          )}
+        </div>
+        <Button type="submit" disabled={sending}>
+          {sending ? "Sending…" : "Send me a code"}
+        </Button>
+      </form>
+    )
+  }
+
+  return (
+    <form action={verifyAction} className="flex flex-col gap-4" noValidate>
+      <p className="text-body-sm text-ink-2">
+        If <strong>{sent.email}</strong> is an admin, a code is on its way. It
+        can take a minute.
+      </p>
+      <input type="hidden" name="email" value={sent.email} />
+      <div className="flex flex-col gap-2">
+        <label htmlFor="code" className="text-label-sm">
+          Code from the email
+        </label>
+        <input
+          id="code"
+          name="code"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          autoFocus
+          className={`${fieldClass} tracking-[0.3em]`}
+        />
+        {verified?.error && (
+          <p className="text-meta text-destructive">{verified.error}</p>
+        )}
+      </div>
+      <Button type="submit" disabled={verifying}>
+        {verifying ? "Checking…" : "Sign in"}
+      </Button>
+    </form>
+  )
+}
