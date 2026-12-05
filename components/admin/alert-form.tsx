@@ -1,14 +1,16 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useState } from "react"
 import {
   saveAlert,
   type SaveState,
 } from "@/app/admin/(protected)/alerts/actions"
 import { Button } from "@/components/ui/button"
 import {
+  ALERT_FIELDS,
   ALERT_KIND_LABELS,
   ALERT_KINDS,
+  parseAlertForm,
   type AlertErrors,
   type AlertRaw,
 } from "@/lib/alerts/form"
@@ -36,10 +38,34 @@ export function AlertForm({
     null
   )
   const v = state?.raw ?? initial
-  const e = state?.errors ?? (state ? {} : (initialErrors ?? {}))
+  const [clientErrors, setClientErrors] = useState<AlertErrors | null>(null)
+  const e =
+    clientErrors ?? state?.errors ?? (state ? {} : (initialErrors ?? {}))
+
+  /** Same rules as the server (parseAlertForm), checked before anything is sent. */
+  function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+    const data = new FormData(event.currentTarget)
+    const raw = Object.fromEntries(
+      ALERT_FIELDS.map((f) => [f, String(data.get(f) ?? "")])
+    ) as AlertRaw
+    const parsed = parseAlertForm(raw)
+    if (!parsed.ok) {
+      event.preventDefault()
+      setClientErrors(parsed.errors)
+      const first = ALERT_FIELDS.find((f) => parsed.errors[f])
+      if (first) document.getElementById(first)?.focus()
+    } else {
+      setClientErrors(null)
+    }
+  }
 
   return (
-    <form action={action} noValidate className="flex flex-col gap-5">
+    <form
+      action={action}
+      onSubmit={handleSubmit}
+      noValidate
+      className="flex flex-col gap-5"
+    >
       {id && <input type="hidden" name="id" value={id} />}
       {aiDrafted && <input type="hidden" name="aiDrafted" value="1" />}
 

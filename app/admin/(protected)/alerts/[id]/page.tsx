@@ -89,6 +89,7 @@ export default async function AlertPage({
               <input
                 type="checkbox"
                 name="confirm"
+                required
                 className="mt-1 size-4 accent-primary"
               />
               I checked every field against NAFDAC&apos;s notice.

@@ -1,15 +1,16 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useState } from "react"
 import { useTranslations } from "next-intl"
 import { checkAction, type CheckState } from "@/app/check/actions"
 import { Button } from "@/components/ui/button"
+import { inputProblems, type InputProblems } from "@/lib/check/input"
 import { ResultCard } from "./result-card"
 
 type InputProblem = "missing_number" | "missing_name" | "name_too_vague"
 
-/** Typing problems belong under a field, not on a result card. */
-function inputProblem(state: CheckState): InputProblem | null {
+/** Typing problems the SERVER found (the backstop if the browser check was skipped). */
+function serverProblem(state: CheckState): InputProblem | null {
   if (!state) return null
   const r = state.result
   if (r.kind !== "unverified" || r.reason === "system_error") return null
@@ -25,17 +26,61 @@ export function CheckForm() {
     checkAction,
     null
   )
+  const [clientErrors, setClientErrors] = useState<InputProblems>({})
 
-  const problem = inputProblem(state)
-  const numberError = problem === "missing_number" ? problem : null
+  const problem = serverProblem(state)
+  const numberError =
+    clientErrors.nafdacNo ?? (problem === "missing_number" ? problem : null)
   const nameError =
-    problem === "missing_name" || problem === "name_too_vague" ? problem : null
+    clientErrors.productName ??
+    (problem === "missing_name" || problem === "name_too_vague"
+      ? problem
+      : null)
   const askBatch = Boolean(state?.batchQuestion)
   const showBatch = askBatch || Boolean(state?.batchNo)
 
+  /** Catch typing problems before anything is sent. */
+  function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+    const data = new FormData(event.currentTarget)
+    const problems = inputProblems(
+      String(data.get("nafdacNo") ?? ""),
+      String(data.get("productName") ?? "")
+    )
+    if (problems.nafdacNo || problems.productName) {
+      event.preventDefault() // the server action doesn't run
+      setClientErrors(problems)
+      document
+        .getElementById(problems.nafdacNo ? "nafdacNo" : "productName")
+        ?.focus()
+    } else {
+      setClientErrors({})
+    }
+  }
+
+  /** Typing in a field clears that field's message. */
+  function handleChange(event: React.ChangeEvent<HTMLFormElement>) {
+    const field = event.target as EventTarget
+    // The event comes from whichever field changed. Check it really is an input.
+    if (!(field instanceof HTMLInputElement)) return
+    const name = field.name as keyof InputProblems
+    if (clientErrors[name]) {
+      setClientErrors((previous) => {
+        const next = { ...previous }
+        delete next[name]
+        return next
+      })
+    }
+  }
+
   return (
     <div className="flex flex-col gap-6">
-      <form action={formAction} noValidate className="flex flex-col gap-4">
+      <form
+        action={formAction}
+        onSubmit={handleSubmit}
+        onChange={handleChange}
+        noValidate
+        className="flex flex-col gap-4"
+      >
         <div className="flex flex-col gap-2">
           <label htmlFor="nafdacNo" className="text-label-sm">
             {t("numberLabel")}

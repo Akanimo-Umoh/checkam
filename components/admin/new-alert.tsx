@@ -6,7 +6,7 @@ import {
   type DraftState,
 } from "@/app/admin/(protected)/alerts/actions"
 import { Button } from "@/components/ui/button"
-import { emptyRaw } from "@/lib/alerts/form"
+import { emptyRaw, isNafdacUrl } from "@/lib/alerts/form"
 import { AlertForm } from "./alert-form"
 
 const fieldClass =
@@ -18,6 +18,20 @@ export function NewAlert() {
     null
   )
   const [manual, setManual] = useState(false)
+  const [linkError, setLinkError] = useState<string | null>(null)
+
+  function handleDraftSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+    const url = String(
+      new FormData(event.currentTarget).get("url") ?? ""
+    ).trim()
+    if (!isNafdacUrl(url)) {
+      event.preventDefault()
+      setLinkError("Paste a link from nafdac.gov.ng (https).")
+    } else {
+      setLinkError(null)
+    }
+  }
+
   const showForm = manual || Boolean(draft?.raw)
 
   return (
@@ -30,7 +44,11 @@ export function NewAlert() {
             You check every field before publishing.
           </p>
         </div>
-        <form action={draftAction} className="flex flex-col gap-3 sm:flex-row">
+        <form
+          action={draftAction}
+          onSubmit={handleDraftSubmit}
+          className="flex flex-col gap-3 sm:flex-row"
+        >
           <label htmlFor="url" className="sr-only">
             Link to NAFDAC&apos;s notice
           </label>
@@ -45,8 +63,10 @@ export function NewAlert() {
             {drafting ? "Reading the notice…" : "Draft it"}
           </Button>
         </form>
-        {draft?.error && (
-          <p className="text-body-sm text-destructive">{draft.error}</p>
+        {(linkError ?? draft?.error) && (
+          <p className="text-body-sm text-destructive">
+            {linkError ?? draft?.error}
+          </p>
         )}
         {draft?.raw && draft.errors && (
           <p className="text-body-sm text-ink-2">
