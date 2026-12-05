@@ -24,14 +24,22 @@ export function strongNameMatch(a: string, b: string): boolean {
   return nameScore(a, b) === 1 && nameScore(b, a) === 1
 }
 
-/** Is this alert about the product the user has? Its number, or its name. */
-function concerns(alert: AlertRecord, number: string, name: string): boolean {
-  if (number && alert.nafdacNos.some((n) => normaliseNafdac(n) === number)) {
-    return true
-  }
+type Concern = "number" | "name" | "unaffected" | null
+
+/** How (if at all) this alert concerns the user's pack. */
+function concern(alert: AlertRecord, number: string, name: string): Concern {
+  const same = (n: string) => normaliseNafdac(n) === number
+
+  // NAFDAC said this registered number is NOT affected: that wins over everything.
+  if (number && alert.unaffectedNafdacNos.some(same)) return "unaffected"
+  if (number && alert.nafdacNos.some(same)) return "number"
   // Fake packs often carry a made-up number, so the name counts on its own.
-  return name !== "" && alert.productNames.some((p) => strongNameMatch(name, p))
+  if (name !== "" && alert.productNames.some((p) => strongNameMatch(name, p)))
+    return "name"
+  return null
 }
+
+type Found = { alert: AlertRecord; via: "number" | "name" }
 
 /**
  * Runs before the registration check. Give it the published alerts that might
@@ -45,24 +53,43 @@ export function checkAlerts(
   const name = (input.productName ?? "").trim()
   const batch = normaliseBatch(input.batchNo ?? "")
 
-  const relevant = alerts
-    .filter((a) => concerns(a, number, name))
-    .sort((a, b) => b.issuedOn.localeCompare(a.issuedOn)) // newest first
+  const scored = alerts.map((alert) => ({
+    alert,
+    via: concern(alert, number, name),
+  }))
+  const relevant = scored
+    .filter((s): s is Found => s.via === "number" || s.via === "name")
+    .sort((a, b) => b.alert.issuedOn.localeCompare(a.alert.issuedOn)) // newest first
+  const unaffected = scored
+    .filter((s) => s.via === "unaffected")
+    .map((s) => s.alert)
 
-  if (relevant.length === 0) return { kind: "none" }
+  if (relevant.length === 0) {
+    return unaffected.length > 0
+      ? { kind: "lookalike", alerts: unaffected }
+      : { kind: "none" }
+  }
 
   // 1. An alert with no batches covers every pack of the product.
-  const productWide = relevant.find((a) => a.batchNumbers.length === 0)
-  if (productWide)
-    return { kind: "alert", alert: productWide, scope: "product" }
+  const productWide = relevant.find((r) => r.alert.batchNumbers.length === 0)
+  if (productWide) {
+    return {
+      kind: "alert",
+      alert: productWide.alert,
+      scope: "product",
+      via: productWide.via,
+    }
+  }
 
   // 2. Every remaining alert names batches. Without the user's batch we must ask.
-  if (!batch) return { kind: "needs_batch", alerts: relevant }
+  if (!batch)
+    return { kind: "needs_batch", alerts: relevant.map((r) => r.alert) }
 
-  const hit = relevant.find((a) =>
-    a.batchNumbers.some((b) => normaliseBatch(b) === batch)
+  const hit = relevant.find((r) =>
+    r.alert.batchNumbers.some((b) => normaliseBatch(b) === batch)
   )
-  if (hit) return { kind: "alert", alert: hit, scope: "batch" }
+  if (hit)
+    return { kind: "alert", alert: hit.alert, scope: "batch", via: hit.via }
 
-  return { kind: "batch_not_listed", alerts: relevant }
+  return { kind: "batch_not_listed", alerts: relevant.map((r) => r.alert) }
 }

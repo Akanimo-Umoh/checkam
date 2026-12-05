@@ -47,7 +47,7 @@
       "title": "No matching record found",
       "body": "We could not find a registration record matching this product. This does not by itself mean there is a problem with the product. Show it to a pharmacist, or contact NAFDAC for guidance.",
       "borrowed": "This NAFDAC number is registered to a different product: {name}.",
-      "notFound": "We couldn't find NAFDAC number {number} in NAFDAC's records.",
+      "notFound": "We couldn't find NAFDAC number {number} in NAFDAC's Greenbook. Some newly approved or listed products, often herbal ones, aren't in the Greenbook yet, so you can also check the number on NAFDAC's NAPAMS portal.",
       "noLongerListed": "This product used to be on NAFDAC's list, but it isn't anymore. We last saw it on {date}."
     },
     "unverified": {
@@ -72,6 +72,10 @@
         "unregistered": "Unregistered product",
         "safety": "Safety alert"
       }
+    },
+    "lookalike": {
+      "body": "NAFDAC has warned about an unregistered product with a similar name ({names}). The alert isn't about the product registered under {number}, so make sure that number is on your pack.",
+      "readNotice": "Read NAFDAC's notice"
     },
     "youChecked": "You checked",
     "recordHeading": "NAFDAC's record",

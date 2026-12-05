@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
 import { requireAdmin } from "@/lib/auth/admin"
 import { signOut } from "../actions"
+import { SubmitButton } from "@/components/admin/submit-button"
 
 export const metadata: Metadata = {
   title: "Admin · CheckAm NG",
@@ -29,9 +29,15 @@ export default async function AdminLayout({
               {email}
             </span>
             <form action={signOut}>
-              <Button type="submit" variant="ghost" size="sm">
-                Sign out
-              </Button>
+              <form action={signOut}>
+                <SubmitButton
+                  pendingText="Signing out…"
+                  variant="ghost"
+                  size="sm"
+                >
+                  Sign out
+                </SubmitButton>
+              </form>
             </form>
           </div>
         </div>

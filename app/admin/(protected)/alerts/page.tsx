@@ -6,12 +6,25 @@ import type { AlertKind } from "@/lib/alerts/types"
 import { formatDate } from "@/lib/format"
 import { createClient } from "@/lib/supabase/server"
 
+/** The columns the list shows. */
+interface AlertListRow {
+  id: string
+  status: "draft" | "published" | "withdrawn"
+  kind: AlertKind
+  title: string
+  issued_on: string
+  product_names: string[]
+  ai_drafted: boolean
+}
+
 export default async function AlertsPage() {
   const supabase = await createClient()
-  const { data: alerts, error } = await supabase
+  const { data, error } = await supabase
     .from("alerts")
     .select("id, status, kind, title, issued_on, product_names, ai_drafted")
     .order("updated_at", { ascending: false })
+
+  const alerts = (data ?? []) as AlertListRow[]
 
   return (
     <div className="flex flex-col gap-6">
@@ -22,16 +35,20 @@ export default async function AlertsPage() {
         </Link>
       </div>
 
-      {error && <p className="text-body-sm text-destructive">Couldn&apos;t load alerts: {error.message}</p>}
+      {error && (
+        <p className="text-body-sm text-destructive">
+          Couldn&apos;t load alerts: {error.message}
+        </p>
+      )}
 
-      {alerts && alerts.length === 0 && (
+      {!error && alerts.length === 0 && (
         <p className="rounded-2xl border border-border bg-card p-6 text-body-sm text-muted-foreground">
           No alerts yet. Add one from a NAFDAC notice.
         </p>
       )}
 
       <ul className="flex flex-col gap-3">
-        {alerts?.map((a) => (
+        {alerts.map((a) => (
           <li key={a.id}>
             <Link
               href={`/admin/alerts/${a.id}`}
@@ -40,14 +57,15 @@ export default async function AlertsPage() {
               <div className="flex flex-wrap items-center gap-2">
                 <StatusBadge status={a.status} />
                 <span className="text-meta text-muted-foreground">
-                  {ALERT_KIND_LABELS[a.kind as AlertKind]} · {formatDate(a.issued_on)}
+                  {ALERT_KIND_LABELS[a.kind]} · {formatDate(a.issued_on)}
+                  {formatDate(a.issued_on)}
                   {a.ai_drafted ? " · AI draft" : ""}
                 </span>
               </div>
               <span className="text-title">{a.title}</span>
               {a.product_names.length > 0 && (
                 <span className="text-body-sm text-muted-foreground">
-                  {(a.product_names as string[]).join(", ")}
+                  {a.product_names.join(", ")}
                 </span>
               )}
             </Link>

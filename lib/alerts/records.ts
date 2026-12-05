@@ -9,13 +9,14 @@ export interface AlertRow {
   summary: string
   product_names: string[]
   nafdac_nos: string[]
+  unaffected_nafdac_nos: string[]
   batch_numbers: string[]
   source_url: string
   issued_on: string
 }
 
 export const ALERT_COLUMNS =
-  "id, kind, alert_no, title, summary, product_names, nafdac_nos, batch_numbers, source_url, issued_on"
+  "id, kind, alert_no, title, summary, product_names, nafdac_nos, unaffected_nafdac_nos, batch_numbers, source_url, issued_on"
 
 export function toAlert(row: AlertRow): AlertRecord {
   return {
@@ -26,6 +27,7 @@ export function toAlert(row: AlertRow): AlertRecord {
     summary: row.summary,
     productNames: row.product_names,
     nafdacNos: row.nafdac_nos,
+    unaffectedNafdacNos: row.unaffected_nafdac_nos,
     batchNumbers: row.batch_numbers,
     sourceUrl: row.source_url,
     issuedOn: row.issued_on,

@@ -49,7 +49,7 @@ interface ResultCardProps {
 
 export function ResultCard({ state, signedIn = false }: ResultCardProps) {
   const t = useTranslations("result")
-  const { result, dataUpdatedAt, batchNote } = state
+  const { result, dataUpdatedAt, batchNote, lookalikes } = state
   const { band, icon: Icon } = TONE[result.kind]
   const record = shownRecord(result)
 
@@ -90,6 +90,13 @@ export function ResultCard({ state, signedIn = false }: ResultCardProps) {
 
       <div className="flex flex-col gap-5 p-5">
         {batchNote && <BatchNoteBox note={batchNote} batchNo={state.batchNo} />}
+
+        {lookalikes.length > 0 && (
+          <LookalikeNote
+            alerts={lookalikes}
+            number={record?.nafdacNo ?? state.nafdacNo}
+          />
+        )}
 
         {reason && <p className="text-label text-foreground">{reason}</p>}
         <p className="text-body-sm text-ink-2">{t(`${result.kind}.body`)}</p>
@@ -303,4 +310,35 @@ function Registration({ match }: { match: ScoredRecord }) {
     default:
       return <span>{t("unknown")}</span>
   }
+}
+
+function LookalikeNote({
+  alerts,
+  number,
+}: {
+  alerts: AlertRecord[]
+  number: string
+}) {
+  const t = useTranslations("result.lookalike")
+  const names = [...new Set(alerts.flatMap((a) => a.productNames))].join(", ")
+
+  return (
+    <div className="flex flex-col gap-2 rounded-xl bg-unmatched-soft p-4">
+      <p className="text-body-sm text-foreground">
+        {t("body", { names, number })}
+      </p>
+      {alerts.map((a) => (
+        <a
+          key={a.id}
+          href={a.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-label-sm text-brand underline-offset-4 hover:underline"
+        >
+          {t("readNotice")}
+          {a.alertNo ? ` · ${a.alertNo}` : ""}
+        </a>
+      ))}
+    </div>
+  )
 }

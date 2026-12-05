@@ -28,10 +28,29 @@ function Steps({ onRestart }: { onRestart: () => void }) {
     FormData
   >(verifyCode, null)
 
+  const [emailError, setEmailError] = useState<string | null>(null)
+
+  function handleEmailSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+    const email = String(
+      new FormData(event.currentTarget).get("email") ?? ""
+    ).trim()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      event.preventDefault()
+      setEmailError("Type a valid email address.")
+    } else {
+      setEmailError(null)
+    }
+  }
+
   // Step 1: the email.
   if (!sent?.sent) {
     return (
-      <form action={sendAction} className="flex flex-col gap-4" noValidate>
+      <form
+        action={sendAction}
+        onSubmit={handleEmailSubmit}
+        className="flex flex-col gap-4"
+        noValidate
+      >
         <div className="flex flex-col gap-2">
           <label htmlFor="email" className="text-label-sm">
             Email
@@ -44,8 +63,10 @@ function Steps({ onRestart }: { onRestart: () => void }) {
             defaultValue={sent?.email ?? ""}
             className={fieldClass}
           />
-          {sent?.error && (
-            <p className="text-meta text-destructive">{sent.error}</p>
+          {(emailError ?? sent?.error) && (
+            <p className="text-meta text-destructive">
+              {emailError ?? sent?.error}
+            </p>
           )}
         </div>
         <Button type="submit" disabled={sending}>

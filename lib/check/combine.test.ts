@@ -28,6 +28,7 @@ const testAlert: AlertRecord = {
   summary: "Test only.",
   productNames: ["Testamol"],
   nafdacNos: ["A4-1234"],
+  unaffectedNafdacNos: [],
   batchNumbers: ["AX0877"],
   sourceUrl: "https://nafdac.gov.ng/test",
   issuedOn: "2026-11-20",
@@ -39,7 +40,7 @@ describe("combineWithAlerts", () => {
   it("shows the alert instead of Matched, and keeps the record", () => {
     const c = combineWithAlerts(
       matched,
-      { kind: "alert", alert: testAlert, scope: "batch" },
+      { kind: "alert", alert: testAlert, scope: "batch", via: "number" },
       noBatchUnknown
     )
     expect(c.result.kind).toBe("alert")
@@ -55,7 +56,7 @@ describe("combineWithAlerts", () => {
     }
     const c = combineWithAlerts(
       borrowed,
-      { kind: "alert", alert: testAlert, scope: "product" },
+      { kind: "alert", alert: testAlert, scope: "product", via: "number" },
       noBatchUnknown
     )
     expect(c.result.kind === "alert" && c.result.record).toBeNull()
@@ -92,6 +93,40 @@ describe("combineWithAlerts", () => {
 
   it("passes the result through when no alert applies", () => {
     const c = combineWithAlerts(matched, { kind: "none" }, noBatchUnknown)
-    expect(c).toEqual({ result: matched, batchQuestion: null, batchNote: null })
+    expect(c).toEqual({
+      result: matched,
+      batchQuestion: null,
+      batchNote: null,
+      lookalikes: [],
+    })
+  })
+
+  it("doesn't call a registered look-alike unregistered", () => {
+    const unregistered = {
+      ...testAlert,
+      kind: "unregistered" as const,
+      batchNumbers: [],
+    }
+    const c = combineWithAlerts(
+      matched,
+      { kind: "alert", alert: unregistered, scope: "product", via: "name" },
+      noBatchUnknown
+    )
+    expect(c.result.kind).toBe("matched")
+    expect(c.lookalikes).toHaveLength(1)
+  })
+
+  it("still warns on a falsified alert found by name, even with a real number", () => {
+    const falsified = {
+      ...testAlert,
+      kind: "falsified" as const,
+      batchNumbers: [],
+    }
+    const c = combineWithAlerts(
+      matched,
+      { kind: "alert", alert: falsified, scope: "product", via: "name" },
+      noBatchUnknown
+    )
+    expect(c.result.kind).toBe("alert")
   })
 })

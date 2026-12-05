@@ -21,6 +21,7 @@ export const ALERT_FIELDS = [
   "summary",
   "productNames",
   "nafdacNos",
+  "unaffectedNafdacNos",
   "batchNumbers",
   "manufacturer",
   "sourceUrl",
@@ -39,6 +40,7 @@ export interface AlertValues {
   summary: string
   productNames: string[]
   nafdacNos: string[]
+  unaffectedNafdacNos: string[]
   batchNumbers: string[]
   manufacturer: string | null
   sourceUrl: string
@@ -58,6 +60,7 @@ export interface AlertDbRow {
   summary: string
   product_names: string[]
   nafdac_nos: string[]
+  unaffected_nafdac_nos: string[]
   batch_numbers: string[]
   manufacturer: string | null
   source_url: string
@@ -117,6 +120,9 @@ export function parseAlertForm(raw: AlertRaw): ParseResult {
 
   const productNames = splitList(raw.productNames)
   const nafdacNos = splitList(raw.nafdacNos, { commas: true })
+  const unaffectedNafdacNos = splitList(raw.unaffectedNafdacNos, {
+    commas: true,
+  })
   const batchNumbers = splitList(raw.batchNumbers, { commas: true })
   if (productNames.length === 0 && nafdacNos.length === 0) {
     errors.productNames = "Add at least one product name or NAFDAC number."
@@ -143,6 +149,7 @@ export function parseAlertForm(raw: AlertRaw): ParseResult {
       summary,
       productNames,
       nafdacNos,
+      unaffectedNafdacNos,
       batchNumbers,
       manufacturer: raw.manufacturer.trim() || null,
       sourceUrl: new URL(sourceUrl).href,
@@ -159,6 +166,7 @@ export function toAlertRow(v: AlertValues): AlertDbRow {
     summary: v.summary,
     product_names: v.productNames,
     nafdac_nos: v.nafdacNos,
+    unaffected_nafdac_nos: v.unaffectedNafdacNos,
     batch_numbers: v.batchNumbers,
     manufacturer: v.manufacturer,
     source_url: v.sourceUrl,
@@ -174,6 +182,7 @@ export function rowToRaw(r: AlertDbRow): AlertRaw {
     summary: r.summary,
     productNames: r.product_names.join("\n"),
     nafdacNos: r.nafdac_nos.join("\n"),
+    unaffectedNafdacNos: r.unaffected_nafdac_nos.join("\n"),
     batchNumbers: r.batch_numbers.join("\n"),
     manufacturer: r.manufacturer ?? "",
     sourceUrl: r.source_url,
@@ -189,6 +198,7 @@ export function emptyRaw(): AlertRaw {
     summary: "",
     productNames: "",
     nafdacNos: "",
+    unaffectedNafdacNos: "",
     batchNumbers: "",
     manufacturer: "",
     sourceUrl: "",
